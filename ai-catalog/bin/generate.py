@@ -227,6 +227,9 @@ if __name__ == "__main__":
         sys.exit(1)
     agents = parse_catalog(CATALOG_FILE)
     html = generate_html(agents)
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+    # 原子寫入：先寫暫存檔再 os.replace，避免桌面 iCloud 已卸載(dataless)檔案造成 Errno 11 寫入失敗
+    tmp = OUTPUT_FILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         f.write(html)
+    os.replace(tmp, OUTPUT_FILE)
     print(f"✅ 已生成：{OUTPUT_FILE}（{len(agents)} 個 Agent tab）")

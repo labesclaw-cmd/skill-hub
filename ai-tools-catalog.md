@@ -34,6 +34,8 @@
 | **youtube-agent-skill** | evaluating | 11 個 Claude skill：腳本鉤子、標題封面、SEO、章節、留言、Shorts 切點、留存分析、爆款對照；只寫不發布（github.com/Jakeschincariol/youtube-agent-skill，4.6k★，MIT） | 免費 | 11/05 James 從 FB 短片問；建議先審程式碼再小試 yt-package/yt-retention/yt-shorts |
 | **teardown** | 🔍 待評估 | 白話描述機器→three.js 單頁 3D 模擬器，可拆解／剖視（玻璃/剖面/實心）、自動導覽、逐幀錄 60fps 影片 | 免費(MIT) | elvarofficial/teardown 2.6k★；需 Node20+、playwright、ffmpeg；適合風管小知識 3D 教學片，CAD 客戶版只借剖視/拆解手法 |
 | **text-to-cad** | ⏳ 待處理 | 一句話生 3D 零件（build123d+OpenCASCADE），出 STEP/STL/GLB/DXF、工程圖 PDF、可製造性與應力檢查；Claude Code plugin＋MCP | 免費（MIT） | github earthtojake/text-to-cad 2.6萬星；裝法 --only claude --no-telemetry；外部安裝腳本被自動權限擋，待 James 用 ! 執行 |
+| **text-to-cad** | ✅ 已安裝 | Claude Code 外掛：build123d 參數化 CAD、STEP/STL/DXF 匯出、工程圖、FEA、渲染 | 免費 | 2026-11-12 經 TG 按鈕安裝（plugin_approve） |
+| **watch-video skill** | ✅ 已安裝 | 影片→自動畫格＋時間對齊逐字稿，讓 Claude 看懂 FB/IG/YouTube/TikTok/本機影片 | 免費 | github.com/Newuxtreme/watch-video-skill MIT；11/29 改本機 whisper，不需金鑰 |
 
 ## 🌐 通用工具
 | **Claude.ai Postiz** | ⏳ 待處理 | 28+平台社群排程（YouTube/TikTok/Instagram等） | freemium | 需各平台 API Key |
@@ -48,6 +50,8 @@
 | **skilless.ai** | ✅ 已安裝 | 給 Claude Code 加上網頁搜尋、yt-dlp 字幕提取、RSS 解析能力 | 免費 | 一行安裝，已連結 ~/.claude/skills/ |
 | **notebooklm-py** | ✅ 已安裝 | 程式化操作 NotebookLM（list/ask/source add），讓 Claude 直接讀 James 的 YouTube 分析筆記本 | 免費 | 非官方 API；2026-10-02 登入過期需重登；帳號待 James 確認（chenyuchi09 需明確授權） |
 | **gpu-unlock (Zagitta)** | 🔍 待評估 | 解開 RTX 30 系家用卡 Tensor 核心 FP16/BF16 累加限速（3060 回報矩陣運算約 +80%）；只支援 Linux，Windows 為第三方 UEFI 分支 impacifist/Windows-GPU-UNLOCK | 免費 | 10/26 評估暫緩：桌機要關 Secure Boot、改開機鏈，遠端開不了機無人救；H3 是 INT8 可能不受惠；10/28 看 H3 加速節點結果再評（fu-175424d310e2） |
+| **IndexTTS2** | ✅ 已安裝 | Mac 本地聲音複製 TTS | 免費（本地） | 11/12 股票 A 版試用；James 偏好 H3 生成時原音 |
+| **BitNet (bitnet.cpp)** | evaluated | 微軟1.58-bit三值LLM，CPU推論；官方模型僅 b1.58 2B4T（2B） | 免費開源 | 11/20 James FB 看到；只適用原生BitNet訓練的模型，不能壓縮現有模型；只有文字LLM，不含影片/圖片；對桌機H3無幫助 |
 
 ### 🎬 影片生成
 
@@ -71,6 +75,15 @@
 | **Qwen-Image-Edit-2511 多角度 LoRA** | ✅ 已安裝（限構圖參考） | ComfyUI 相機控制（水平角／俯仰角／距離），一張乾淨場景圖轉出其他機位 | 免費（桌機跑） | 10/27 實測：一張約 55 秒、VRAM 11.4GB、輸出 1328x800；同一間房的感覺在但細節會變（櫃台長度、酒罈架、窗門），只當機位草圖，見 wiki 2026-10-27_SeedVR2與多角度LoRA桌機實測 |
 | **SeedVR2 放大工作流** | ✅ 已安裝 | ComfyUI 參考圖精細放大（補髮絲睫毛細節），參考圖越清楚影片越好 | 免費（桌機跑） | 10/27 裝好實測：3B Q8 GGUF＋blocks_to_swap 32，2× 放大 40 秒、VRAM 6.3GB，木紋罈面明顯變銳利；原圖瑕疵會一起保留 |
 | **秋葉ComfyUI破限版** | ❌ 無法使用 | 號稱1000工作流＋模型的中文 ComfyUI 可攜整合包（夸克網盤分發、破限 NSFW） | 免費 | 不安裝：來源不明轉包有安全風險；桌機已有官方範本 613 個 |
+| **MiniMax H3 Image** | 🔍 待評估 | MiniMax 11/11 開源圖像模型：33B DiT、6 步、最多 16 張參考圖編輯、約 16MP；評估用來做 H3 影片首幀、道具圖、角色多視圖（桌機 12GB 需量化＋RAM offload） | 免費（社群授權，超出條款商用需另申請） | HF MiniMaxAI/MiniMax-H3-Image；11/12 James 核准夜間本地測試 3 案，結果 fu-7e902227c6ac |
+| **MiniMax H3 Image** | ✅ 已安裝 | MiniMax 開源生圖（BF16 4MP），桌機 ComfyUI 當 H3 首幀 | 免費（本地） | 授權含不得在美歐展示條款，只用於首幀；11/12 接進 h3_queue |
+
+### 🎮 遊戲生成
+
+| 工具 | 狀態 | 特色 | 費用 | 備註 |
+|------|------|------|------|------|
+| **Manus 2.0 製作遊戲** | 🔍 待評估 | Manus 2.0 Max 製作遊戲模式：一句描述生成瀏覽器 WebGL 遊戲（業配 Shorts 示範第一人稱射擊） | 付費點數制 | 11/29 James 問；同類可用 Claude Code＋three.js 自做 |
+| **Manus 2.0 製作遊戲** | 🔍 待評估 | test |  |  |
 
 ### 📓 知識整理
 
